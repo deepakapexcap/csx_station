@@ -5,6 +5,7 @@ from keys import api_key, secret_key
 from nacl.signing import SigningKey
 from nacl.encoding import HexEncoder
 from gen_sign import get_signature
+from timestamp import timestamp
 
 
 # --- Endpoint and Method ---
@@ -17,7 +18,7 @@ epoch_time = str(int(time.time() * 1000))
 # --- Query Parameters ---
 params = {
     "count": 500,
-    "from_time": 1749670965000,
+    "from_time": timestamp,
     # "symbols": "shib/inr",
     "exchanges": "coinswitchx",
     "type": "limit",

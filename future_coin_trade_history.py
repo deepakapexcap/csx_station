@@ -10,7 +10,7 @@ def fetch_orders_time_paging():
     endpoint = "/trade/api/v2/futures/orders/closed"
 
     # Set your starting datetime here (must be within last 7 days)
-    from_dt = datetime.datetime(2025, 5, 25, 0, 0, 0)
+    from_dt = datetime.datetime(2026, 1, 12, 0, 0, 0)
     # We'll page by 1 day each loop
     page_delta = datetime.timedelta(days=1)
     to_dt = from_dt + page_delta
@@ -22,7 +22,7 @@ def fetch_orders_time_paging():
         # print("to_time_ms : ",to_time_ms)
         payload = {
             "exchange": "EXCHANGE_2",
-            "symbol": "dogeusdt",
+            "symbol": "icpusdt",
             "limit": 50,              # Limit set to 10 per request
             "from_time": from_time_ms,
             "to_time": to_time_ms
@@ -87,3 +87,6 @@ def fetch_orders_time_paging():
 
 # Usage
 
+
+for i in fetch_orders_time_paging():
+    print(i,"\n")
